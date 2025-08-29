@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PoojaPath – Pooja • Katha • Bhandara</title>
+  <meta name="description" content="Book verified Pandits & Kathavachaks for Pooja, Katha, and Bhandara. Transparent pricing, live-stream options, and subscriptions for NRIs & Indian families." />
+  <style>
+    :root{
+      --bg:#0f172a;           /* slate-900 */
+      --card:#111827;         /* gray-900 */
+      --muted:#94a3b8;        /* slate-400 */
+      --text:#e5e7eb;         /* gray-200 */
+      --brand:#f59e0b;        /* amber-500 */
+      --brand-2:#dc2626;      /* red-600 */
+      --accent:#22c55e;       /* green-500 */
+      --ring:#fbbf24;         /* amber-400 */
+      --surface:#0b1227;      /* deep */
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#0b1022 40%,#0b0f1e);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1160px;margin:0 auto;padding:0 20px}
+    /* Nav */
+    .skip{position:absolute;left:-9999px;top:auto}
+    .skip:focus{left:12px;top:12px;background:var(--brand);color:#000;padding:8px 12px;border-radius:8px}
+    header{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.6);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.4px}
+    .logo{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 0deg,#f59e0b,#fb923c,#fbbf24,#f59e0b);box-shadow:0 0 0 2px rgba(251,191,36,.25)}
+    .nav a{opacity:.9}
+    .nav a:hover{opacity:1}
+    .menu{display:flex;gap:18px;font-size:15px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.12);padding:10px 14px;border-radius:12px;background:#111827}
+    .btn.primary{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#111827;border-color:#f59e0b;font-weight:700}
+    .btn.ghost{background:transparent}
+
+    /* Hero */
+    .hero{padding:64px 0 32px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+    .headline{font-size:38px;line-height:1.1;margin:0 0 12px}
+    .sub{color:var(--muted);margin:0 0 24px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(245,158,11,.2);color:#fff;border:1px solid rgba(245,158,11,.35);font-size:13px;margin-bottom:14px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+    .card.pad{padding:20px}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+    .metric{padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px dashed rgba(251,191,36,.25);text-align:center}
+    .metric .num{font-weight:800;font-size:22px}
+
+    /* Sections */
+    section{padding:52px 0}
+    h2{font-size:28px;margin:0 0 10px}
+    .kicker{color:var(--brand);text-transform:uppercase;letter-spacing:.16em;font-size:12px;margin-bottom:6px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .svc{padding:18px;border-radius:16px}
+    .svc h3{margin:8px 0 6px}
+    .svc p{color:var(--muted);font-size:14px}
+    .icon{width:24px;height:24px}
+
+    /* How it works */
+    .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+    .step{padding:16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+    .step .n{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:999px;background:var(--brand);color:#111827;font-weight:800}
+
+    /* Pricing */
+    .toggle{display:flex;gap:8px;align-items:center;margin:10px 0 22px}
+    .switch{position:relative;width:56px;height:30px;background:#111827;border-radius:999px;border:1px solid rgba(255,255,255,.12);cursor:pointer}
+    .knob{position:absolute;top:3px;left:3px;width:24px;height:24px;background:linear-gradient(180deg,#fff,#e2e8f0);border-radius:999px;transition:all .25s}
+    .switch.active .knob{left:29px}
+    .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .price{padding:22px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+    .price h3{margin:0 0 6px}
+    .price .amt{font-size:26px;font-weight:800}
+    .list{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+
+    /* Providers */
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .badge{display:inline-flex;gap:6px;align-items:center;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);color:#d1fae5;padding:4px 8px;border-radius:999px;font-size:12px}
+
+    /* CTA */
+    .cta{padding:28px;border:1px solid rgba(251,191,36,.25);background:linear-gradient(180deg,rgba(245,158,11,.12),rgba(245,158,11,.06));border-radius:18px;color:#fff}
+
+    /* Footer */
+    footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr 1fr 1fr}
+      .price-grid{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+    }
+    @media (max-width: 560px){
+      .grid-3{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="PoojaPath home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>PoojaPath</span>
+      </div>
+      <nav class="menu" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#providers">Providers</a>
+        <a href="#contact">Contact</a>
+        <button class="btn primary" id="openBook">Book a Service</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="pill">Pooja • Katha • Bhandara • Live-stream</div>
+          <h1 class="headline">Book verified <span style="color:var(--brand)">Pandits</span> & <span style="color:var(--brand)">Kathavachaks</span> with transparent pricing.</h1>
+          <p class="sub">All-inclusive packages or build-your-own. Kits, logistics, and live-stream options for families in India and NRIs abroad.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" id="ctaServices">See Services</button>
+            <button class="btn ghost" id="openJoin">Join as Pandit/Kathavachak</button>
+          </div>
+          <div class="metrics">
+            <div class="metric"><div class="num">1000+</div><div>Verified Providers</div></div>
+            <div class="metric"><div class="num">4.8★</div><div>Average Rating</div></div>
+            <div class="metric"><div class="num">50+ Cities</div><div>Pan‑India Coverage</div></div>
+          </div>
+        </div>
+        <div class="card pad">
+          <h3 style="margin:0 0 8px">Quick Booking</h3>
+          <form id="quickForm" style="display:grid;gap:10px">
+            <label>Service
+              <select name="service" required>
+                <option value="Satyanarayan Pooja">Satyanarayan Pooja</option>
+                <option value="Griha Pravesh">Griha Pravesh</option>
+                <option value="Rudrabhishek">Rudrabhishek</option>
+                <option value="Bhagwat Katha (3‑day)">Bhagwat Katha (3‑day)</option>
+                <option value="Ram Katha (7‑day)">Ram Katha (7‑day)</option>
+                <option value="Bhandara (200 guests)">Bhandara (200 guests)</option>
+              </select>
+            </label>
+            <label>City/Location
+              <input type="text" name="city" placeholder="e.g., Delhi NCR" required />
+            </label>
+            <label>Preferred Date
+              <input type="date" name="date" required />
+            </label>
+            <label>Mode
+              <select name="mode">
+                <option>In‑person</option>
+                <option>Remote / Live‑stream</option>
+              </select>
+            </label>
+            <button class="btn primary" type="submit">Check Slots →</button>
+            <small style="color:var(--muted)">No payment required to check availability</small>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="kicker">Services</div>
+      <h2>Packages & Custom Scope</h2>
+      <p class="sub">Choose an <strong>all‑inclusive package</strong> or <strong>build your own</strong> with à la carte add‑ons.</p>
+      <div class="grid-3">
+        <div class="svc card pad">
+          <div class="badge"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l4 7h-8l4-7zm0 20l-4-7h8l-4 7zM2 12l7-4v8l-7-4zm20 0l-7 4V8l7 4z"/></svg> Pooja</div>
+          <h3>Pooja Services</h3>
+          <p>Satyanarayan, Griha Pravesh, Rudrabhishek, Lakshmi/Ganesh, and more. Kits + muhurat guidance + verified Pandits.</p>
+        </div>
+        <div class="svc card pad">
+          <div class="badge" style="background:rgba(220,38,38,.18);border-color:rgba(220,38,38,.35)"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm1 5v4h4v2h-6V8h2z"/></svg> Katha</div>
+          <h3>Katha Services</h3>
+          <p>Bhagwat Katha, Ram Katha, Devi Bhagwat. Add bhajan singers, décor, and live‑stream for global family participation.</p>
+        </div>
+        <div class="svc card pad">
+          <div class="badge" style="background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.35)"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg> Bhandara</div>
+          <h3>Bhandara & Logistics</h3>
+          <p>Per‑plate catering, tents, utensils, servers. Book with or without pooja — fully flexible to your needs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how">
+      <div class="kicker">How it works</div>
+      <h2>Simple, transparent, and reliable</h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h4>Browse & Pick</h4><p class="sub">Choose package or custom scope</p></div>
+        <div class="step"><div class="n">2</div><h4>Choose Slot</h4><p class="sub">Auto‑muhurat hints</p></div>
+        <div class="step"><div class="n">3</div><h4>Verify Provider</h4><p class="sub">Ratings, language, tradition</p></div>
+        <div class="step"><div class="n">4</div><h4>Pay Securely</h4><p class="sub">UPI, Cards, Intl</p></div>
+        <div class="step"><div class="n">5</div><h4>Perform & Review</h4><p class="sub">Certificate + recording</p></div>
+      </div>
+    </section>
+
+    <!-- Pricing (examples) -->
+    <section id="pricing">
+      <div class="kicker">Example pricing</div>
+      <h2>India vs NRI (remote) toggle</h2>
+      <div class="toggle">
+        <span>India</span>
+        <div class="switch" id="curSwitch" role="switch" aria-checked="false" tabindex="0"><div class="knob"></div></div>
+        <span>NRI</span>
+      </div>
+      <div class="price-grid">
+        <div class="price">
+          <h3>Satyanarayan Pooja</h3>
+          <div class="amt" data-inr="₹4,500–₹7,000" data-usd="$80–$120">₹4,500–₹7,000</div>
+          <ul class="list">
+            <li>Pandit + kit + travel</li>
+            <li>Commission 15–20%</li>
+            <li>Remote option with digital checklist</li>
+          </ul>
+        </div>
+        <div class="price">
+          <h3>Bhagwat Katha (3‑day)</h3>
+          <div class="amt" data-inr="₹25,000–₹40,000" data-usd="$400–$600">₹25,000–₹40,000</div>
+          <ul class="list">
+            <li>Live‑stream add‑on $10–$15/viewer</li>
+            <li>70% to Kathavachak</li>
+            <li>Recording included</li>
+          </ul>
+        </div>
+        <div class="price">
+          <h3>Bhandara (200 guests)</h3>
+          <div class="amt" data-inr="₹50,000–₹65,000" data-usd="$900–$1200">₹50,000–₹65,000</div>
+          <ul class="list">
+            <li>Per‑plate + logistics</li>
+            <li>Commission 10–12%</li>
+            <li>Decor & tent optional</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Providers -->
+    <section id="providers">
+      <div class="kicker">For Providers</div>
+      <h2>Join the PoojaPath Network</h2>
+      <div class="two">
+        <div class="card pad">
+          <h3>Benefits</h3>
+          <ul class="list">
+            <li>Steady, verified bookings (no haggling)</li>
+            <li>Earnings dashboard & fast payouts</li>
+            <li>Global reach via live‑streams</li>
+            <li>Training, scorecards & premium slots</li>
+          </ul>
+        </div>
+        <div class="card pad">
+          <h3>Onboarding</h3>
+          <ol class="list">
+            <li>KYC + temple reference + skill tags</li>
+            <li>Availability calendar & travel radius</li>
+            <li>Trial booking & quality review</li>
+            <li>Go live with ratings & badges</li>
+          </ol>
+          <button class="btn primary" id="openJoin2" style="margin-top:12px">Apply to Join →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h3 style="margin:0 0 8px">Ready to book your next Pooja, Katha, or Bhandara?</h3>
+      <p class="sub">Transparent pricing, trusted providers, and flexible packages.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" id="openBook2">Book Now</button>
+        <a class="btn" href="#contact">Talk to our team</a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="kicker">Contact</div>
+      <h2>We’re here to help</h2>
+      <div class="two">
+        <div class="card pad">
+          <h3>Write to us</h3>
+          <form id="contactForm" style="display:grid;gap:10px">
+            <label>Full Name <input name="name" required placeholder="Your name"/></label>
+            <label>Email <input type="email" name="email" required placeholder="you@example.com"/></label>
+            <label>Message <textarea name="msg" rows="4" required placeholder="How can we help?"></textarea></label>
+            <button class="btn primary" type="submit">Send Message</button>
+            <small id="contactMsg" class="sub" aria-live="polite"></small>
+          </form>
+        </div>
+        <div class="card pad">
+          <h3>Quick Info</h3>
+          <p class="sub">WhatsApp: +91‑9958022388/8851125399<br/>Email: hello@poojapath.app</p>
+          <p class="sub">Hours: 9am–7pm IST • 7 days</p>
+          <p class="sub">Coverage: 50+ Indian cities • Remote worldwide</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div>© <span id="yr"></span> PoojaPath • All rights reserved</div>
+      <div style="display:flex;gap:16px">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Book Modal -->
+  <dialog id="bookModal" style="border:none;border-radius:18px;max-width:680px;width:96%;padding:0;background:var(--card);color:var(--text)">
+    <form method="dialog" style="margin:0">
+      <div class="card pad" style="border:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h3 style="margin:0">Book a Service</h3>
+          <button class="btn" value="close" aria-label="Close">Close</button>
+        </div>
+        <p class="sub">Fill in details and we’ll show available Pandits/Kathavachaks for your slot.</p>
+        <form id="bookForm" style="display:grid;gap:10px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <label>Service <select name="service"><option>Satyanarayan Pooja</option><option>Griha Pravesh</option><option>Rudrabhishek</option><option>Bhagwat Katha (3‑day)</option><option>Ram Katha (7‑day)</option><option>Bhandara (200 guests)</option></select></label>
+            <label>City <input name="city" placeholder="City / Area" required></label>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <label>Date <input type="date" name="date" required></label>
+            <label>Mode <select name="mode"><option>In‑person</option><option>Remote / Live‑stream</option></select></label>
+          </div>
+          <label>Notes <textarea name="notes" rows="3" placeholder="Any specific tradition/language?"></textarea></label>
+          <button class="btn primary" type="submit">Find Providers</button>
+          <small class="sub" id="bookMsg" aria-live="polite"></small>
+        </form>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Join Modal -->
+  <dialog id="joinModal" style="border:none;border-radius:18px;max-width:680px;width:96%;padding:0;background:var(--card);color:var(--text)">
+    <form method="dialog" style="margin:0">
+      <div class="card pad" style="border:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h3 style="margin:0">Join as Pandit / Kathavachak</h3>
+          <button class="btn" value="close" aria-label="Close">Close</button>
+        </div>
+        <form id="joinForm" style="display:grid;gap:10px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <label>Full Name <input name="name" required placeholder="Your name"></label>
+            <label>Phone <input name="phone" required placeholder="WhatsApp number"></label>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <label>Role <select name="role"><option>Pandit</option><option>Kathavachak</option></select></label>
+            <label>City <input name="city" placeholder="City / Area" required></label>
+          </div>
+          <label>Specialization <input name="skills" placeholder="e.g., Satyanarayan, Ram Katha, Marathi, Tamil"></label>
+          <button class="btn primary" type="submit">Apply Now</button>
+          <small class="sub" id="joinMsg" aria-live="polite"></small>
+        </form>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Currency toggle
+    const cur = document.getElementById('curSwitch');
+    const amts = document.querySelectorAll('.amt');
+    const setCur = (nri)=>{
+      cur.classList.toggle('active', nri);
+      cur.setAttribute('aria-checked', nri ? 'true' : 'false');
+      amts.forEach(el=>{
+        el.textContent = nri ? el.dataset.usd : el.dataset.inr;
+      });
+    };
+    cur.addEventListener('click', ()=> setCur(!cur.classList.contains('active')));
+    cur.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); cur.click(); } });
+
+    // Smooth scroll
+    document.getElementById('ctaServices').onclick = ()=> document.getElementById('services').scrollIntoView({behavior:'smooth'});
+
+    // Modals
+    const bookModal = document.getElementById('bookModal');
+    const joinModal = document.getElementById('joinModal');
+    const openBook = ()=> bookModal.showModal();
+    const openJoin = ()=> joinModal.showModal();
+    document.getElementById('openBook').onclick = openBook;
+    document.getElementById('openBook2').onclick = openBook;
+    document.getElementById('openJoin').onclick = openJoin;
+    document.getElementById('openJoin2').onclick = openJoin;
+
+    // Simple form mocks
+    document.getElementById('quickForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Slots fetched! (Demo) — You can now pick a Pandit/Kathavachak.');
+    });
+    document.getElementById('bookForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      document.getElementById('bookMsg').textContent = 'We have sent you the top 3 verified providers for your chosen slot. (Demo)';
+    });
+    document.getElementById('joinForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      document.getElementById('joinMsg').textContent = 'Thank you! Our team will verify your details and get back soon. (Demo)';
+    });
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      document.getElementById('contactMsg').textContent = 'Message received. We will reply within 24 hours. (Demo)';
+    });
+  </script>
+
+  <!-- SEO schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "PoojaPath",
+    "url": "https://poojapath.example",
+    "logo": "https://poojapath.example/logo.png",
+    "sameAs": ["https://www.facebook.com/poojapath", "https://www.instagram.com/poojapath"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Pooja, Katha & Bhandara Booking",
+    "provider": {
+      "@type": "Organization",
+      "name": "PoojaPath"
+    },
+    "areaServed": "IN",
+    "availableChannel": [
+      {"@type":"ServiceChannel","serviceUrl":"https://poojapath.example/book","name":"Online"}
+    ]
+  }
+  </script>
+</body>
+</html>
